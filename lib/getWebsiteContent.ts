@@ -1,8 +1,13 @@
 import dbConnect from '@/lib/mongodb';
+import { ttlCached } from '@/lib/ttlCache';
 import WebsiteContent from '@/models/WebsiteContent';
 import { defaultWebsiteContent, type WebsiteContentData } from '@/lib/defaultWebsiteContent';
 
-export async function getMergedWebsiteContent(): Promise<WebsiteContentData> {
+export function getMergedWebsiteContent(): Promise<WebsiteContentData> {
+  return ttlCached('website-content', 30_000, loadMergedWebsiteContent);
+}
+
+async function loadMergedWebsiteContent(): Promise<WebsiteContentData> {
   try {
     await dbConnect();
     const doc = await WebsiteContent.findOne().lean();

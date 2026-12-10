@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Locale not found' }, { status: 404 });
     }
     const messages = readMessagesJson(code);
-    return NextResponse.json(messages);
+    return NextResponse.json(messages, { headers: { 'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=600' } });
   } catch (e) {
     console.error('i18n messages read failed', e);
     return NextResponse.json({ error: 'Failed to load messages' }, { status: 500 });

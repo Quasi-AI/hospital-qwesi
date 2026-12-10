@@ -1,5 +1,6 @@
 import dbConnect from '@/lib/mongodb';
 import Settings from '@/models/Settings';
+import { ttlCached } from '@/lib/ttlCache';
 
 export const DEFAULT_HOSPITAL_NAME = '';
 
@@ -26,7 +27,11 @@ export type LandingSettingsSnapshot = {
   };
 } | null;
 
-export async function getLandingSettings(): Promise<LandingSettingsSnapshot> {
+export function getLandingSettings(): Promise<LandingSettingsSnapshot> {
+  return ttlCached('landing-settings', 30_000, loadLandingSettings);
+}
+
+async function loadLandingSettings(): Promise<LandingSettingsSnapshot> {
   try {
     await dbConnect();
     const s = await Settings.findOne()

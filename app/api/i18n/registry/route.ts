@@ -8,7 +8,7 @@ function withDir(rows: LanguageMeta[]) {
 export async function GET() {
   try {
     const languages = withDir(readRegistry());
-    return NextResponse.json({ languages });
+    return NextResponse.json({ languages }, { headers: { 'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600' } });
   } catch (e) {
     console.error('i18n registry read failed', e);
     return NextResponse.json(

@@ -4,6 +4,7 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import dbConnect from '@/lib/mongodb';
 import WebsiteContent from '@/models/WebsiteContent';
 import { getMergedWebsiteContent } from '@/lib/getWebsiteContent';
+import { clearTtlCache } from '@/lib/ttlCache';
 
 /** Public: merged website copy for the hospital one-pager */
 export async function GET() {
@@ -40,6 +41,7 @@ export async function PUT(request: NextRequest) {
 
     await dbConnect();
     await WebsiteContent.findOneAndUpdate({}, { $set: clean }, { upsert: true, returnDocument: 'after' });
+    clearTtlCache('website-content');
 
     const content = await getMergedWebsiteContent();
     return NextResponse.json({ ok: true, content });

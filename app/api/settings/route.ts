@@ -3,6 +3,7 @@ import { getServerSession } from 'next-auth/next';
 import { authOptions } from '../auth/[...nextauth]/route';
 import dbConnect from '@/lib/mongodb';
 import Settings from '@/models/Settings';
+import { clearTtlCache } from '@/lib/ttlCache';
 import { DEFAULT_HOSPITAL_NAME, normalizeHospitalName } from '@/lib/getLandingSettings';
 
 export async function GET() {
@@ -103,6 +104,7 @@ export async function PUT(request: NextRequest) {
       { $set: setUpdates },
       { upsert: true, returnDocument: 'after' }
     );
+    clearTtlCache('landing-settings');
 
     return NextResponse.json({ 
       message: 'Settings updated successfully',
