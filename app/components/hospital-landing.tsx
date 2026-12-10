@@ -144,6 +144,7 @@ export function HospitalLanding({
                   <Link
                     key={d.id}
                     href={`/find-doctors/${d.id}`}
+                    prefetch={false}
                     className="glass-strong flex items-center gap-4 rounded-2xl p-3.5 text-gray-900 transition hover:-translate-y-0.5"
                   >
                     <DoctorAvatar doctor={d} className="h-16 w-16" />

@@ -24,7 +24,7 @@ export type PublicDoctorDoc = {
   practitionerType?: string; approvalStatus?: string; currency?: string;
 };
 
-export function shapePublicDoctor(u: PublicDoctorDoc, slotDurationMinutes: number) {
+export function shapePublicDoctor(u: PublicDoctorDoc, slotDurationMinutes: number, hasPhoto = true) {
   const id = u._id.toString();
   return {
     id,
@@ -43,7 +43,7 @@ export function shapePublicDoctor(u: PublicDoctorDoc, slotDurationMinutes: numbe
     gender: u.gender || '',
     verified: u.approvalStatus === 'approved',
     practitionerType: u.practitionerType === 'herbalist' ? ('herbalist' as const) : ('doctor' as const),
-    photoUrl: `/api/public/doctors/${id}/photo`,
+    photoUrl: hasPhoto ? `/api/public/doctors/${id}/photo` : '',
     slotDurationMinutes,
   };
 }
@@ -57,10 +57,13 @@ const TTL_MS = 30_000;
 export async function listPublicDoctors(): Promise<PublicDoctor[]> {
   if (cache && Date.now() - cache.at < TTL_MS) return cache.data;
   await dbConnect();
-  const [doctors, schedules] = await Promise.all([
+  const [doctors, schedules, withPhoto] = await Promise.all([
     User.find(APPROVED_DOCTOR).select(PUBLIC_FIELDS).sort({ name: 1 }).lean(),
     DoctorSchedule.find({}).select('doctorId slotDurationMinutes websiteBookingEnabled').lean(),
+    // Only ids: tells us who actually has a photo so the page never requests one that 404s.
+    User.find({ ...APPROVED_DOCTOR, image: { $regex: '^data:image' } }).select('_id').lean(),
   ]);
+  const photoIds = new Set((withPhoto as unknown as { _id: { toString: () => string } }[]).map((x) => x._id.toString()));
   const byDoctor = new Map<string, { slotDurationMinutes?: number; websiteBookingEnabled?: boolean }>();
   for (const sc of schedules as unknown as { doctorId: { toString: () => string }; slotDurationMinutes?: number; websiteBookingEnabled?: boolean }[]) {
     byDoctor.set(sc.doctorId.toString(), sc);
@@ -70,7 +73,7 @@ export async function listPublicDoctors(): Promise<PublicDoctor[]> {
     const u = d as unknown as PublicDoctorDoc;
     const sc = byDoctor.get(u._id.toString());
     if (sc && sc.websiteBookingEnabled === false) continue;
-    data.push(shapePublicDoctor(u, Math.min(180, Math.max(5, sc?.slotDurationMinutes ?? 30))));
+    data.push(shapePublicDoctor(u, Math.min(180, Math.max(5, sc?.slotDurationMinutes ?? 30)), photoIds.has(u._id.toString())));
   }
   cache = { at: Date.now(), data };
   return data;

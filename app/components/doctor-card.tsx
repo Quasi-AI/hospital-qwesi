@@ -146,12 +146,14 @@ export function DoctorCard({ doctor, portal = false }: { doctor: PublicDoctor; p
         <div className="flex flex-col gap-2 sm:flex-row">
           <Link
             href={profileHref}
+            prefetch={false}
             className="inline-flex items-center justify-center rounded-full border border-brand-200 px-4 py-2 text-sm font-semibold text-brand-800 transition hover:bg-brand-50"
           >
             Profile
           </Link>
           <Link
             href={bookHref}
+            prefetch={false}
             className="inline-flex items-center justify-center rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
           >
             Book &amp; pay
