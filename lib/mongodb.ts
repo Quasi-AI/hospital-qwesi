@@ -28,9 +28,19 @@ async function dbConnect() {
   if (!cached.promise) {
     const opts = {
       bufferCommands: false,
+      // Fail fast instead of hanging for 30s+ when the database can't be reached (the page then falls back instead of freezing).
+      serverSelectionTimeoutMS: 8000,
+      connectTimeoutMS: 8000,
+      socketTimeoutMS: 45000,
+      maxPoolSize: 10,
     };
 
-    const uri = await resolveMongoSrvUri(getMongoUri());
+    const rawUri = getMongoUri();
+    // The custom DNS lookup must never hold the connection up: after 4s use the standard mongodb+srv handling instead.
+    const uri = await Promise.race([
+      resolveMongoSrvUri(rawUri).catch(() => rawUri),
+      new Promise<string>((resolve) => setTimeout(() => resolve(rawUri), 4000)),
+    ]);
 
     cached.promise = mongoose.connect(uri, opts).then((mongoose) => {
       return mongoose;
