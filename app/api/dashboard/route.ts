@@ -508,6 +508,7 @@ export async function GET(request: NextRequest) {
       totalPatients,
       totalDoctors,
       pendingApprovals,
+      pendingStaffApprovals,
       appointmentsToday,
       appointmentsLastMonth,
       upcomingBookings,
@@ -524,7 +525,8 @@ export async function GET(request: NextRequest) {
     ] = await Promise.all([
       Patient.countDocuments(),
       User.countDocuments({ role: 'doctor', approvalStatus: 'approved' }),
-      User.countDocuments({ role: { $in: ['doctor', 'staff', 'nurse', 'pharmacy'] }, approvalStatus: { $in: ['pending_profile', 'pending_verification'] } }),
+      User.countDocuments({ role: 'doctor', deletedAt: { $exists: false }, approvalStatus: { $in: ['pending_profile', 'pending_verification'] } }),
+      User.countDocuments({ role: { $in: ['staff', 'nurse', 'pharmacy'] }, deletedAt: { $exists: false }, approvalStatus: { $in: ['pending_profile', 'pending_verification'] } }),
       Appointment.countDocuments({ appointmentDate: { $gte: startOfToday, $lt: endOfToday }, status: { $ne: 'cancelled' } }),
       Appointment.countDocuments({ appointmentDate: { $gte: startOfLastMonth, $lt: endOfLastMonth }, status: { $ne: 'cancelled' } }),
       Appointment.countDocuments({ appointmentDate: { $gte: startOfToday }, status: { $in: ['scheduled', 'confirmed'] } }),
@@ -577,10 +579,21 @@ export async function GET(request: NextRequest) {
       criticalAlerts.push({
         id: 'pending-approvals',
         type: 'warning',
-        titleKey: pendingApprovals > 1 ? 'pendingApprovalPlural' : 'pendingApproval',
+        titleKey: pendingApprovals > 1 ? 'doctors awaiting approval' : 'doctor awaiting approval',
         descriptionKey: 'requiresReview',
         count: pendingApprovals,
         link: '/doctors',
+        icon: 'doctor',
+      });
+    }
+    if (pendingStaffApprovals > 0) {
+      criticalAlerts.push({
+        id: 'pending-staff-approvals',
+        type: 'warning',
+        titleKey: pendingStaffApprovals > 1 ? 'staff / nurses / pharmacy awaiting approval' : 'staff member awaiting approval',
+        descriptionKey: 'requiresReview',
+        count: pendingStaffApprovals,
+        link: '/staff',
         icon: 'doctor',
       });
     }
