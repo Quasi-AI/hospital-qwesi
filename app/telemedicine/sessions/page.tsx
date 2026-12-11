@@ -303,15 +303,15 @@ function SessionsListContent() {
                       <td className="whitespace-nowrap px-3 py-2">
                         <div>
                           <p className="text-sm font-medium text-gray-900">
-                            {session.patientId.name}
+                            {session.patientId?.name}
                           </p>
-                          <p className="text-xs text-gray-500">{session.patientId.patientId}</p>
+                          <p className="text-xs text-gray-500">{session.patientId?.patientId}</p>
                         </div>
                       </td>
                       <td className="whitespace-nowrap px-3 py-2">
                         <div>
-                          <p className="text-sm text-gray-900">Dr. {session.doctorId.name}</p>
-                          <p className="text-xs text-gray-500">{session.doctorId.specialization || 'General'}</p>
+                          <p className="text-sm text-gray-900">Dr. {session.doctorId?.name}</p>
+                          <p className="text-xs text-gray-500">{session.doctorId?.specialization || 'General'}</p>
                         </div>
                       </td>
                       <td className="whitespace-nowrap px-3 py-2">
@@ -384,7 +384,7 @@ function SessionsListContent() {
                 Cancel and remove session <strong>{sessionToDelete.sessionNumber}</strong>? This action cannot be undone.
               </p>
               <p className="mt-3 text-xs text-gray-500">
-                Patient: {sessionToDelete.patientId.name} · Dr. {sessionToDelete.doctorId.name}
+                Patient: {sessionToDelete.patientId?.name} · Dr. {sessionToDelete.doctorId?.name}
               </p>
               <div className="mt-4 flex justify-end gap-2">
                 <button

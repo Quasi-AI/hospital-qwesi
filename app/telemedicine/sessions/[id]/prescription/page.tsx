@@ -221,16 +221,16 @@ export default function PrescriptionPage() {
               <div>
                 <p className="text-gray-500">Patient Name</p>
                 <p className="font-medium text-gray-900">
-                  {session.patientId.name}
+                  {session.patientId?.name}
                 </p>
               </div>
               <div>
                 <p className="text-gray-500">Patient ID</p>
-                <p className="font-medium text-gray-900">{session.patientId.patientId}</p>
+                <p className="font-medium text-gray-900">{session.patientId?.patientId}</p>
               </div>
               <div>
                 <p className="text-gray-500">Doctor</p>
-                <p className="font-medium text-gray-900">Dr. {session.doctorId.name}</p>
+                <p className="font-medium text-gray-900">Dr. {session.doctorId?.name}</p>
               </div>
             </div>
             {session.symptoms && session.symptoms.length > 0 && (

@@ -19,13 +19,13 @@ import SidebarLayout from '../../components/sidebar-layout';
 interface WaitingSession {
   _id: string;
   sessionNumber: string;
-  patientId: {
+  patientId: null | {
     _id: string;
     name: string;
     patientId: string;
     profilePhoto?: string;
   };
-  doctorId: {
+  doctorId: null | {
     _id: string;
     name: string;
     specialization?: string;
@@ -46,7 +46,7 @@ export default function WaitingRoomPage() {
       const res = await fetch('/api/telemedicine/sessions?status=waiting&limit=50');
       if (res.ok) {
         const data = await res.json();
-        setSessions(data.sessions);
+        setSessions(Array.isArray(data.sessions) ? data.sessions : []);
         setLastRefresh(new Date());
       }
     } catch (error) {
@@ -207,7 +207,7 @@ export default function WaitingRoomPage() {
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="text-sm font-semibold text-gray-900">
-                          {session.patientId.name}
+                          {session.patientId?.name || 'Unknown patient'}
                         </h3>
                         <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${
                           session.consultationType === 'video' ? 'bg-blue-100 text-blue-800' :
@@ -219,7 +219,7 @@ export default function WaitingRoomPage() {
                         </span>
                       </div>
                       <p className="text-xs text-gray-500">
-                        {session.patientId.patientId} • Dr. {session.doctorId.name}
+                        {session.patientId?.patientId || '—'} • Dr. {session.doctorId?.name || 'Unassigned'}
                       </p>
                       {session.chiefComplaint && (
                         <p className="mt-0.5 text-xs text-gray-600">

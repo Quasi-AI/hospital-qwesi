@@ -225,10 +225,10 @@ export default function TelemedicineDashboard() {
                     </span>
                   </div>
                   <p className="text-sm font-semibold text-gray-900">
-                    {session.patientId.name}
+                    {(session.patientId?.name || "Unknown patient")}
                   </p>
                   <p className="text-xs text-gray-600">
-                    with Dr. {session.doctorId.name}
+                    with Dr. {(session.doctorId?.name || "Unassigned")}
                   </p>
                   <div className="mt-2 flex items-center gap-2 text-xs font-medium text-green-600">
                     <span className="relative flex h-2 w-2">
@@ -265,10 +265,10 @@ export default function TelemedicineDashboard() {
                     </div>
                     <div>
                       <p className="text-sm font-semibold text-gray-900">
-                        {session.patientId.name}
+                        {(session.patientId?.name || "Unknown patient")}
                       </p>
                       <p className="text-xs text-gray-600">
-                        Waiting for Dr. {session.doctorId.name}
+                        Waiting for Dr. {(session.doctorId?.name || "Unassigned")}
                       </p>
                     </div>
                   </div>
@@ -342,10 +342,10 @@ export default function TelemedicineDashboard() {
                       </div>
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-gray-900">
-                          {session.patientId.name}
+                          {(session.patientId?.name || "Unknown patient")}
                         </p>
                         <p className="truncate text-xs text-gray-500">
-                          Dr. {session.doctorId.name} • {session.doctorId.specialization || 'General'}
+                          Dr. {(session.doctorId?.name || "Unassigned")} • {session.doctorId?.specialization || 'General'}
                         </p>
                       </div>
                     </div>

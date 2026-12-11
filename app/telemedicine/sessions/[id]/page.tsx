@@ -386,7 +386,7 @@ export default function SessionDetailPage() {
             <div className="min-w-0">
               <h1 className="truncate text-sm font-semibold text-white">{session.sessionNumber}</h1>
               <p className="truncate text-xs text-gray-400">
-                {session.patientId.name} with Dr. {session.doctorId.name}
+                {session.patientId?.name} with Dr. {session.doctorId?.name}
               </p>
             </div>
           </div>
@@ -483,7 +483,7 @@ export default function SessionDetailPage() {
                   {session.consultationType.charAt(0).toUpperCase() + session.consultationType.slice(1)} Consultation
                 </h2>
                 <p className="text-sm text-gray-400">
-                  Patient: {session.patientId.name}
+                  Patient: {session.patientId?.name}
                 </p>
                 <p className="text-xs text-gray-500 mb-4">
                   Scheduled: {new Date(session.scheduledStartTime).toLocaleString()}
@@ -631,8 +631,8 @@ export default function SessionDetailPage() {
                   <div className="rounded-md border border-gray-100 bg-gray-50 p-3">
                     <h3 className="mb-1.5 text-xs font-semibold text-gray-900">Patient Information</h3>
                     <div className="space-y-0.5 text-xs">
-                      <p><span className="text-gray-500">Name:</span> {session.patientId.name}</p>
-                      <p><span className="text-gray-500">ID:</span> {session.patientId.patientId}</p>
+                      <p><span className="text-gray-500">Name:</span> {session.patientId?.name}</p>
+                      <p><span className="text-gray-500">ID:</span> {session.patientId?.patientId}</p>
                       {session.patientId.dateOfBirth && (
                         <p><span className="text-gray-500">DOB:</span> {new Date(session.patientId.dateOfBirth).toLocaleDateString()}</p>
                       )}
