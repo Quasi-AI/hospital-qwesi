@@ -93,8 +93,10 @@ export default function WaitingRoomPage() {
     if (mins < 1) return 'Just now';
     if (mins === 1) return '1 min';
     if (mins < 60) return `${mins} mins`;
-    const hours = Math.round(mins / 60);
-    return `${hours}h ${mins % 60}m`;
+    const hours = Math.floor(mins / 60);
+    if (hours < 48) return `${hours}h ${mins % 60}m`;
+    const days = Math.floor(hours / 24);
+    return `${days}d ${hours % 24}h`;
   };
 
   const getWaitTimeColor = (scheduledTime: string) => {
@@ -194,22 +196,20 @@ export default function WaitingRoomPage() {
             {sessions.map((session, index) => (
               <div
                 key={session._id}
-                className="rounded-lg border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+                className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
               >
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                  <div className="flex items-center gap-3">
-                    {/* Queue Number */}
+                <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-5">
+                  {/* Patient */}
+                  <div className="flex min-w-0 items-start gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-yellow-100">
                       <span className="text-sm font-bold text-yellow-800">#{index + 1}</span>
                     </div>
-
-                    {/* Patient Info */}
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-sm font-semibold text-gray-900">
+                        <h3 className="truncate text-sm font-semibold text-gray-900">
                           {session.patientId?.name || 'Unknown patient'}
                         </h3>
-                        <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${
+                        <span className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${
                           session.consultationType === 'video' ? 'bg-blue-100 text-blue-800' :
                           session.consultationType === 'audio' ? 'bg-green-100 text-green-800' :
                           'bg-purple-100 text-purple-800'
@@ -218,33 +218,31 @@ export default function WaitingRoomPage() {
                           {session.consultationType}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-500">
-                        {session.patientId?.patientId || '—'} • Dr. {session.doctorId?.name || 'Unassigned'}
+                      <p className="truncate text-xs text-gray-500">
+                        {session.patientId?.patientId || '—'} • {session.doctorId?.name ? `Dr. ${session.doctorId.name}` : 'No doctor assigned'}
                       </p>
                       {session.chiefComplaint && (
-                        <p className="mt-0.5 text-xs text-gray-600">
-                          Complaint: {session.chiefComplaint}
+                        <p className="mt-1 line-clamp-2 break-words text-xs text-gray-600" title={session.chiefComplaint}>
+                          <span className="font-medium text-gray-700">Complaint:</span> {session.chiefComplaint}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
-                    {/* Wait Time */}
+                  {/* Wait time + action: fixed-size column so long text can never push into it */}
+                  <div className="flex shrink-0 items-center justify-between gap-4 border-t border-gray-100 pt-3 sm:w-64 sm:justify-end sm:border-0 sm:pt-0">
                     <div className="text-left sm:text-right">
-                      <p className="text-[10px] font-medium uppercase tracking-wide text-gray-500">Wait Time</p>
-                      <p className={`text-sm font-semibold tabular-nums ${getWaitTimeColor(session.scheduledStartTime)}`}>
+                      <p className="text-[10px] font-medium uppercase tracking-wide text-gray-500">Wait time</p>
+                      <p className={`whitespace-nowrap text-sm font-semibold tabular-nums ${getWaitTimeColor(session.scheduledStartTime)}`}>
                         {getWaitTime(session.scheduledStartTime)}
                       </p>
                     </div>
-
-                    {/* Actions */}
                     <Link
                       href={`/telemedicine/sessions/${session._id}?start=true`}
-                      className="inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-md bg-green-500 px-4 text-sm font-medium text-white transition-colors hover:bg-green-600"
+                      className="inline-flex h-9 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-brand-600 px-4 text-sm font-medium text-white transition-colors hover:bg-brand-700"
                     >
                       <PlayCircle className="h-4 w-4" />
-                      Start Session
+                      Start session
                     </Link>
                   </div>
                 </div>
