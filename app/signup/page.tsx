@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { LogoLink } from '@/app/components/logo';
 import { redirect } from 'next/navigation';
 import type { Metadata } from 'next';
-import { ArrowRight, Heart, Leaf, Pill, Stethoscope } from 'lucide-react';
+import { ArrowRight, Heart, Leaf, Stethoscope } from 'lucide-react';
 
 export const metadata: Metadata = { title: 'Create an account · Qwesi' };
 
@@ -30,14 +30,6 @@ const options = [
     cta: 'Join as a herbalist',
     icon: Leaf,
     note: 'Credentials reviewed first',
-  },
-  {
-    href: '/signup/pharmacy',
-    title: 'Pharmacy',
-    text: 'Receive e-prescriptions and dispense medicine to patients.',
-    cta: 'Register a pharmacy',
-    icon: Pill,
-    note: 'Licence reviewed first',
   },
 ];
 

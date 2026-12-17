@@ -4,7 +4,22 @@ import WebsiteContent from '@/models/WebsiteContent';
 import { defaultWebsiteContent, type WebsiteContentData } from '@/lib/defaultWebsiteContent';
 
 export function getMergedWebsiteContent(): Promise<WebsiteContentData> {
-  return ttlCached('website-content', 30_000, loadMergedWebsiteContent);
+  return ttlCached('website-content', 30_000, async () => removeUnavailableServices(await loadMergedWebsiteContent()));
+}
+
+// Services that are not offered (no physical hospital yet) must never appear on the public site, even if older
+// copy saved in the admin CMS still mentions them.
+const UNAVAILABLE = /nurse|triage|laborator|\blab\b|pharmac|home.?care|health wallet|wallet saving|subscription|membership|monthly plan/i;
+const LIST_KEYS = ['heroBullets', 'highlights', 'services', 'values', 'trustPillars', 'careJourneySteps', 'faqItems', 'departments'] as const;
+
+function removeUnavailableServices(c: WebsiteContentData): WebsiteContentData {
+  const out = { ...c } as unknown as Record<string, unknown>;
+  for (const key of LIST_KEYS) {
+    const v = out[key];
+    if (Array.isArray(v)) out[key] = v.filter((item) => !UNAVAILABLE.test(typeof item === 'string' ? item : JSON.stringify(item)));
+  }
+  out.subscriptions = [];
+  return out as unknown as WebsiteContentData;
 }
 
 async function loadMergedWebsiteContent(): Promise<WebsiteContentData> {

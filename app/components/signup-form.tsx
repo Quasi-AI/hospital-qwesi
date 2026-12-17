@@ -37,7 +37,6 @@ const copy: Record<
     other: [
       { href: '/signup/doctor', label: 'I’m a doctor' },
       { href: '/signup/herbalist', label: 'I’m a herbalist' },
-      { href: '/signup/pharmacy', label: 'I’m a pharmacy' },
     ],
   },
   doctor: {
@@ -49,7 +48,6 @@ const copy: Record<
     other: [
       { href: '/signup/patient', label: 'I’m a patient' },
       { href: '/signup/herbalist', label: 'I’m a herbalist' },
-      { href: '/signup/pharmacy', label: 'I’m a pharmacy' },
     ],
   },
   herbalist: {
@@ -61,7 +59,6 @@ const copy: Record<
     other: [
       { href: '/signup/patient', label: 'I’m a patient' },
       { href: '/signup/doctor', label: 'I’m a doctor' },
-      { href: '/signup/pharmacy', label: 'I’m a pharmacy' },
     ],
   },
   pharmacy: {
@@ -262,7 +259,7 @@ export default function SignupForm({ role }: { role: SignupRole }) {
                   className="mt-0.5 h-4 w-4 rounded border-gray-300 text-brand-600 focus:ring-brand-500"
                 />
                 <span>
-                  I accept the terms and conditions, data privacy notice, and telemedicine &amp; healthcare consent.
+                  I accept the <a href="/terms" target="_blank" rel="noopener" className="font-medium text-brand-700 underline">terms and conditions</a>, the <a href="/privacy" target="_blank" rel="noopener" className="font-medium text-brand-700 underline">data privacy notice</a>, the <a href="/payments-and-refunds" target="_blank" rel="noopener" className="font-medium text-brand-700 underline">payments &amp; refunds policy</a>, and telemedicine &amp; healthcare consent.
                 </span>
               </label>
               <div className="mt-2">

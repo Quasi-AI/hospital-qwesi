@@ -336,7 +336,7 @@ export function HospitalLanding({
         </div>
       </section>
 
-      {/* ───────── Plans ───────── */}
+      {content.subscriptions.length > 0 && (
       <section id="plans" className="cv-auto scroll-mt-20 bg-white/20 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
@@ -384,6 +384,7 @@ export function HospitalLanding({
           <p className="mt-6 text-center text-sm text-gray-500">Prefer not to subscribe? Pay each doctor’s fee only when you book.</p>
         </div>
       </section>
+      )}
 
       {/* ───────── Team ───────── */}
       {(content.team ?? []).some((m) => m.name.trim()) && (

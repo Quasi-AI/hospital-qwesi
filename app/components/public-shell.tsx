@@ -14,7 +14,6 @@ const NAV: { href: string; label: string }[] = [
   { href: '/find-doctors', label: 'Find a doctor' },
   { href: '/#specialties', label: 'Specialties' },
   { href: '/#how', label: 'How it works' },
-  { href: '/#plans', label: 'Plans' },
   { href: '/#faq', label: 'FAQ' },
 ];
 
@@ -212,7 +211,15 @@ export function PublicFooter({
                       ? '/login'
                       : l.includes('join') || l.includes('fee')
                         ? '/signup'
-                        : null;
+                        : l.includes('privacy')
+                          ? '/privacy'
+                          : l.includes('terms')
+                            ? '/terms'
+                            : l.includes('payment') || l.includes('refund')
+                              ? '/payments-and-refunds'
+                              : l.includes('support')
+                                ? '/#contact'
+                                : null;
                 return (
                   <li key={line}>
                     {href ? (
