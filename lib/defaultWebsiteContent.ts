@@ -246,7 +246,7 @@ export const defaultWebsiteContent: WebsiteContentData = {
     { question: 'What can I pay with?', answer: 'Cards and local payment methods (including mobile money where available) are supported through Paystack, in the currency each practitioner charges in. Payments are processed securely and we never see your card details.' },
     { question: 'How do I join my consultation?', answer: 'Open your patient portal at your appointment time and join the video, audio or chat room. You will also get a reminder.' },
     { question: 'Are your doctors and herbalists verified?', answer: 'Yes. Every practitioner submits a licence or registration number and certificate, which our team reviews before their profile appears. We can suspend a practitioner at any time. Qwesi connects you to independent practitioners; it does not employ them.' },
-    { question: 'When is the practitioner paid, and what does Qwesi keep?', answer: 'Your payment is held by Qwesi until the consultation is completed. After a 24-hour hold the practitioner can withdraw their share. Qwesi keeps a 10% commission. See Payments & refunds for the full steps.' },
+    { question: 'When is the practitioner paid, and what does Qwesi keep?', answer: 'Your payment is held by Qwesi until the consultation is completed. After a 24-hour hold the practitioner can withdraw their share. Qwesi keeps a 10% commission. AI assistant credits are not refundable. See Payments & refunds for the full steps.' },
     { question: 'What if my consultation does not take place?', answer: 'We reschedule it at no extra cost. If you are still not satisfied, our team reviews the case and can refund your payment through Paystack.' },
     { question: 'Is this for emergencies?', answer: 'No. If you think you are having a medical emergency, call your local emergency number or go to the nearest emergency facility immediately.' },
   ],
@@ -271,7 +271,7 @@ export const defaultWebsiteContent: WebsiteContentData = {
   footerColumns: [
     { title: 'Patients', lines: ['Find a doctor', 'How it works', 'Patient portal'] },
     { title: 'Doctors', lines: ['Join as a doctor', 'Set your own fee', 'Doctor login'] },
-    { title: 'Resources', lines: ['Privacy', 'Terms', 'Payments & refunds', 'Support'] },
+    { title: 'Resources', lines: ['Privacy', 'Terms', 'Payments & refunds', 'Practitioner terms', 'Support'] },
   ],
   metaTitle: 'Qwesi Virtual Hospital | Find a doctor & book online',
   metaDescription: 'Browse verified doctors, see consultation fees up front, and pay to book a video, audio or chat appointment.',

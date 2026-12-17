@@ -213,9 +213,11 @@ export function PublicFooter({
                         ? '/signup'
                         : l.includes('privacy')
                           ? '/privacy'
-                          : l.includes('terms')
-                            ? '/terms'
-                            : l.includes('payment') || l.includes('refund')
+                          : l.includes('practitioner')
+                            ? '/practitioner-terms'
+                            : l.includes('terms')
+                              ? '/terms'
+                              : l.includes('payment') || l.includes('refund')
                               ? '/payments-and-refunds'
                               : l.includes('support')
                                 ? '/#contact'
