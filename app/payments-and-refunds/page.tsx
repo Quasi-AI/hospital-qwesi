@@ -13,7 +13,7 @@ export default function PaymentsPage() {
     <LegalPage
       title="Payments, refunds & practitioner payouts"
       updated="17 December 2026"
-      intro="Qwesi is an online platform. It connects customers to independent doctors and herbalists, and it offers an AI health information assistant. This page explains exactly how money moves, from the moment you pay to the moment a practitioner is paid, and when money can and cannot be refunded. It forms part of our Terms of use."
+      intro="Qwesi is an online platform. It connects customers to independent doctors, and it offers an AI health information assistant. This page explains exactly how money moves, from the moment you pay to the moment a practitioner is paid, and when money can and cannot be refunded. It forms part of our Terms of use."
       sections={[
         {
           heading: 'Summary',
@@ -31,7 +31,7 @@ export default function PaymentsPage() {
           heading: 'What you can pay for',
           body: (
             <ul>
-              <li><b>Consultations.</b> You choose a doctor or herbalist, see their fee, pick a time and pay to confirm a video, audio or chat consultation.</li>
+              <li><b>Consultations.</b> You choose a doctor, see their fee, pick a time and pay to confirm a video, audio or chat consultation.</li>
               <li><b>AI assistant credits.</b> You buy prepaid credits and spend them on messages to the Qwesi AI health information assistant (on WhatsApp, the web or by phone call). The assistant gives general health information and advice. It does not diagnose and does not replace a practitioner.</li>
             </ul>
           ),
@@ -49,7 +49,7 @@ export default function PaymentsPage() {
           heading: 'How a consultation payment moves, step by step',
           body: (
             <ol className="list-decimal space-y-2 pl-5">
-              <li><b>You choose</b> a doctor or herbalist and see their consultation fee. The fee shown is the full price. Nothing is added at checkout.</li>
+              <li><b>You choose</b> a doctor and see their consultation fee. The fee shown is the full price. Nothing is added at checkout.</li>
               <li><b>You pay Qwesi through Paystack.</b> The payment is received into Qwesi’s Paystack account. We confirm it with Paystack before we mark your booking as paid, so a booking is only confirmed after a successful payment.</li>
               <li><b>The funds are held.</b> The practitioner’s share is recorded in their Qwesi wallet with the status <i>held</i>. A held amount cannot be withdrawn.</li>
               <li><b>The consultation takes place.</b> When it is completed, a 24-hour hold starts. The hold gives time to raise a problem with the consultation.</li>

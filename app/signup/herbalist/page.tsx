@@ -1,13 +1,6 @@
-import { Suspense } from 'react';
-import type { Metadata } from 'next';
-import SignupForm from '@/app/components/signup-form';
+import { redirect } from 'next/navigation';
 
-export const metadata: Metadata = { title: 'Sign up as a herbalist · Qwesi' };
-
+// Herbalists are not onboarding at the moment.
 export default function Page() {
-  return (
-    <Suspense fallback={null}>
-      <SignupForm role="herbalist" />
-    </Suspense>
-  );
+  redirect('/signup');
 }

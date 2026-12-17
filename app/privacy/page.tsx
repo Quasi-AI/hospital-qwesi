@@ -24,7 +24,7 @@ export default function PrivacyPage() {
                 <li><b>Account details:</b> name, email address, phone number, date of birth, gender, country, address and password (stored in a protected form, not as plain text).</li>
                 <li><b>Health information:</b> what you tell a practitioner or the AI assistant, symptoms, medical history, medicines and allergies, appointment details, consultation notes, prescriptions, reports and any files or images you upload.</li>
                 <li><b>Messages:</b> messages with practitioners, with our support team and with the AI assistant, including voice messages sent to the assistant.</li>
-                <li><b>Practitioner details:</b> for doctors and herbalists, their licence or registration number, certificate, qualifications, specialty, fee, availability, and payout details (bank or mobile money account).</li>
+                <li><b>Practitioner details:</b> for doctors, their licence or registration number, certificate, qualifications, specialty, fee, availability, and payout details (bank or mobile money account).</li>
               </ul>
               <p><b>Information created when you use Qwesi</b></p>
               <ul>

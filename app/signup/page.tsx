@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { LogoLink } from '@/app/components/logo';
 import { redirect } from 'next/navigation';
 import type { Metadata } from 'next';
-import { ArrowRight, Heart, Leaf, Stethoscope } from 'lucide-react';
+import { ArrowRight, Heart, Stethoscope } from 'lucide-react';
 
 export const metadata: Metadata = { title: 'Create an account · Qwesi' };
 
@@ -23,14 +23,6 @@ const options = [
     icon: Stethoscope,
     note: 'Licence reviewed first',
   },
-  {
-    href: '/signup/herbalist',
-    title: 'Herbalist',
-    text: 'Offer herbal consultations, set your fee and get booked by patients.',
-    cta: 'Join as a herbalist',
-    icon: Leaf,
-    note: 'Credentials reviewed first',
-  },
 ];
 
 export default async function SignupChooser({
@@ -43,7 +35,7 @@ export default async function SignupChooser({
 
   // Old deep links (?role=doctor&phone=...) go straight to the right page.
   const role = pick('role');
-  if (role === 'patient' || role === 'doctor' || role === 'herbalist' || role === 'pharmacy') {
+  if (role === 'patient' || role === 'doctor' || role === 'pharmacy') {
     const qs = new URLSearchParams();
     for (const k of ['phone', 'next']) {
       const v = pick(k);

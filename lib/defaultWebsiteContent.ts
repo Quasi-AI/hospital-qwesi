@@ -126,9 +126,9 @@ export interface WebsiteContentData {
 
 export const defaultWebsiteContent: WebsiteContentData = {
   heroBadge: 'Virtual care for the world · pay only for the consult you book',
-  heroTitle: 'See a doctor or herbalist today — from anywhere in the world',
+  heroTitle: 'See a doctor today — from anywhere in the world',
   heroSubtitle:
-    'Browse doctors and herbalists from around the world, compare their consultation fees up front, pick a time that suits you, and pay securely to confirm your video, audio or chat appointment.',
+    'Browse doctors from around the world, compare their consultation fees up front, pick a time that suits you, and pay securely to confirm your video, audio or chat appointment.',
   heroBullets: [
     'Every doctor shows their own fee — no surprises at checkout',
     'Licence-verified doctors across general practice and specialties',
@@ -148,7 +148,7 @@ export const defaultWebsiteContent: WebsiteContentData = {
   valuesTitle: 'What we stand for',
   values: [
     { title: 'Transparent pricing', description: 'You see each doctor’s fee before you book.' },
-    { title: 'Verified practitioners', description: 'Licence or registration numbers and certificates are reviewed by our team before a doctor or herbalist goes live.' },
+    { title: 'Verified practitioners', description: 'Licence or registration numbers and certificates are reviewed by our team before a doctor goes live.' },
     { title: 'Privacy first', description: 'Consultations and records stay between you and your doctor.' },
     { title: 'Care that follows you', description: 'Prescriptions, results and notes are kept in your portal.' },
   ],
@@ -178,14 +178,13 @@ export const defaultWebsiteContent: WebsiteContentData = {
   ],
   servicesEyebrow: 'Services',
   servicesTitle: 'What you can book online',
-  servicesSubtitle: 'Online consultations with independent doctors and herbalists for everyday and ongoing needs.',
+  servicesSubtitle: 'Online consultations with independent doctors for everyday and ongoing needs.',
   services: [
     { title: 'General practitioner', description: 'Fevers, infections, aches, check-ups and general health advice.' },
     { title: 'Specialist consultation', description: 'Cardiology, dermatology, paediatrics, gynaecology and more.' },
     { title: 'Follow-up visits', description: 'Review results, adjust treatment and keep long-term conditions on track.' },
     { title: 'Mental health & counselling', description: 'Talk to a professional in a private, comfortable setting.' },
     { title: 'Prescriptions', description: 'E-prescriptions issued by your doctor after your consultation.' },
-    { title: 'Herbal consultations', description: 'Talk to a herbalist about herbal and traditional remedies.' },
     { title: 'Chronic care', description: 'Diabetes, hypertension and asthma follow-up with regular check-ins.' },
     { title: 'Second opinions', description: 'Share your records and get another doctor’s view.' },
   ],
@@ -245,7 +244,7 @@ export const defaultWebsiteContent: WebsiteContentData = {
     { question: 'How much does a consultation cost?', answer: 'Each doctor sets their own fee, and it is shown on their card and profile before you book. There are no hidden charges.' },
     { question: 'What can I pay with?', answer: 'Cards and local payment methods (including mobile money where available) are supported through Paystack, in the currency each practitioner charges in. Payments are processed securely and we never see your card details.' },
     { question: 'How do I join my consultation?', answer: 'Open your patient portal at your appointment time and join the video, audio or chat room. You will also get a reminder.' },
-    { question: 'Are your doctors and herbalists verified?', answer: 'Yes. Every practitioner submits a licence or registration number and certificate, which our team reviews before their profile appears. We can suspend a practitioner at any time. Qwesi connects you to independent practitioners; it does not employ them.' },
+    { question: 'Are your doctors verified?', answer: 'Yes. Every doctor submits a licence number and certificate, which our team reviews before their profile appears. We can suspend a doctor at any time. Qwesi connects you to independent doctors; it does not employ them.' },
     { question: 'When is the practitioner paid, and what does Qwesi keep?', answer: 'Your payment is held by Qwesi until the consultation is completed. After a 24-hour hold the practitioner can withdraw their share. Qwesi keeps a 10% commission. AI assistant credits are not refundable. See Payments & refunds for the full steps.' },
     { question: 'What if my consultation does not take place?', answer: 'We reschedule it at no extra cost. If you are still not satisfied, our team reviews the case and can refund your payment through Paystack.' },
     { question: 'Is this for emergencies?', answer: 'No. If you think you are having a medical emergency, call your local emergency number or go to the nearest emergency facility immediately.' },

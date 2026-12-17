@@ -162,8 +162,8 @@ export default function PatientPaymentsPage() {
         <div className="flex items-start gap-3">
           <span className="rounded-xl bg-brand-50 p-2.5 text-brand-700"><Stethoscope className="h-5 w-5" /></span>
           <div className="min-w-0 flex-1">
-            <h2 className="text-lg font-semibold text-gray-950">Doctor &amp; herbalist consultations</h2>
-            <p className="mt-1 text-sm text-gray-600">No monthly plans. Each doctor or herbalist sets their own fee, shown before you book, and you pay only for the consultation you book.</p>
+            <h2 className="text-lg font-semibold text-gray-950">Doctor consultations</h2>
+            <p className="mt-1 text-sm text-gray-600">No monthly plans. Each doctor sets their own fee, shown before you book, and you pay only for the consultation you book.</p>
           </div>
         </div>
 
@@ -199,7 +199,7 @@ export default function PatientPaymentsPage() {
           {payments === null ? (
             Array.from({ length: 3 }).map((_, i) => <div key={i} className="flex items-center gap-3 py-3"><div className={`${bar} h-9 w-9 rounded-full`} /><div className="flex-1 space-y-2"><div className={`${bar} h-3 w-1/2`} /><div className={`${bar} h-2.5 w-1/3`} /></div></div>)
           ) : payments.length === 0 ? (
-            <p className="py-6 text-center text-sm text-gray-500">No consultation payments yet. When you book a doctor or herbalist, your receipts will appear here.</p>
+            <p className="py-6 text-center text-sm text-gray-500">No consultation payments yet. When you book a doctor, your receipts will appear here.</p>
           ) : payments.map((p) => (
             <div key={p._id} className="flex flex-wrap items-center gap-3 py-3">
               <span className={`flex h-9 w-9 items-center justify-center rounded-full ${p.status === 'success' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}><CheckCircle2 className="h-4 w-4" /></span>

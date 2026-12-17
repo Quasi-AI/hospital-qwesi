@@ -5,7 +5,7 @@ import { LegalPage } from '@/app/components/legal-page';
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Practitioner terms',
-  description: 'Terms for doctors and herbalists: verification, fees, earnings, payouts and conduct.',
+  description: 'Terms for doctors: verification, fees, earnings, payouts and conduct.',
 };
 
 export default function PractitionerTermsPage() {
@@ -13,7 +13,7 @@ export default function PractitionerTermsPage() {
     <LegalPage
       title="Practitioner terms"
       updated="17 December 2026"
-      intro="These terms apply to doctors and herbalists (“practitioners”) who offer consultations through Qwesi. They sit alongside our Terms of use, Privacy notice and Payments, refunds & payouts page. By applying to join, you accept them."
+      intro="These terms apply to doctors (“practitioners”) who offer consultations through Qwesi. They sit alongside our Terms of use, Privacy notice and Payments, refunds & payouts page. By applying to join, you accept them."
       sections={[
         {
           heading: 'Independent practitioners',
@@ -29,7 +29,7 @@ export default function PractitionerTermsPage() {
           heading: 'Eligibility and what you must submit',
           body: (
             <ul>
-              <li>You must hold a valid licence or registration to practise in your profession. For doctors this is a medical licence. For herbalists it is the registration or authorisation that applies to your practice.</li>
+              <li>You must hold a valid medical licence to practise as a doctor.</li>
               <li>When you apply you must give your full name, contact details, specialty, licence or registration number, and upload a copy of your licence or certificate.</li>
               <li>Everything you submit must be true, complete and your own. Submitting false or altered documents leads to permanent removal, and we may report it to the relevant authority.</li>
             </ul>

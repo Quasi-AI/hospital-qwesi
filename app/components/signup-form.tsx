@@ -36,7 +36,6 @@ const copy: Record<
     points: ['Browse verified doctors and their fees', 'Pay securely to confirm a booking', 'Prescriptions and reports in one place'],
     other: [
       { href: '/signup/doctor', label: 'I’m a doctor' },
-      { href: '/signup/herbalist', label: 'I’m a herbalist' },
     ],
   },
   doctor: {
@@ -47,7 +46,6 @@ const copy: Record<
     points: ['You decide your consultation fee', 'Patients pay up front to book you', 'Video, audio or chat from anywhere'],
     other: [
       { href: '/signup/patient', label: 'I’m a patient' },
-      { href: '/signup/herbalist', label: 'I’m a herbalist' },
     ],
   },
   herbalist: {
@@ -70,7 +68,6 @@ const copy: Record<
     other: [
       { href: '/signup/patient', label: 'I’m a patient' },
       { href: '/signup/doctor', label: 'I’m a doctor' },
-      { href: '/signup/herbalist', label: 'I’m a herbalist' },
     ],
   },
 };
